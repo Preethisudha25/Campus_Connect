@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusConnect | Placement Portal</title>
+
+<style>
+:root {
+  --navy: #111936;
+  --purple: #6558f5;
+  --blue: #398bfa;
+  --gold: #f4bf62;
+  --bg: #f5f6fc;
+  --white: #ffffff;
+  --text: #252b45;
+  --muted: #7c8299;
+  --border: #e8eaf4;
+  --green: #16a777;
+  --shadow: 0 8px 28px rgba(30, 38, 80, .07);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+.app { display: flex; min-height: 100vh; }
+
+/* Sidebar */
+.sidebar {
+  width: 245px;
+  background: var(--navy);
+  color: white;
+  padding: 25px 17px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  overflow-y: auto;
+  z-index: 20;
+}
+.brand { display: flex; align-items: center; gap: 11px; margin: 0 5px 32px; }
+.brand-icon {
+  background: linear-gradient(135deg, var(--purple), var(--blue));
+  width: 42px; height: 42px; border-radius: 13px;
+  display: grid; place-items: center; font-size: 22px;
+}
+.brand h2 { font-size: 18px; margin: 0; }
+.brand small { color: #b9c0e2; font-size: 11px; }
+.nav-label {
+  color: #8992bb; font-size: 10px; font-weight: 800;
+  letter-spacing: 1.5px; margin: 24px 10px 10px;
+}
+.nav-btn {
+  display: flex; gap: 12px; align-items: center;
+  width: 100%; padding: 12px 13px; margin: 4px 0;
+  border: 0; border-radius: 11px; background: transparent;
+  color: #c4c9e0; text-align: left; transition: .2s;
+}
+.nav-btn:hover, .nav-btn.active {
+  background: linear-gradient(110deg, #6558f5, #4e68e8);
+  color: white; box-shadow: 0 5px 16px #6558f544;
+}
+.nav-icon { width: 21px; font-size: 17px; text-align: center; }
+.sidebar-bottom {
+  margin-top: 35px; padding: 15px; border-radius: 14px;
+  background: #20294a; font-size: 12px; line-height: 1.6;
+}
+.sidebar-bottom strong { display: block; margin-bottom: 5px; }
+.sidebar-bottom span { color: #c4c9e0; }
+
+/* Main layout */
+.main { margin-left: 245px; width: calc(100% - 245px); min-width: 0; }
+.topbar {
+  height: 76px; background: #ffffffeb; border-bottom: 1px solid var(--border);
+  padding: 0 30px; display: flex; align-items: center;
+  justify-content: space-between; gap: 15px; position: sticky; top: 0;
+  z-index: 10; backdrop-filter: blur(14px);
+}
+.topbar-left { display: flex; align-items: center; gap: 13px; }
+.topbar h3 { margin: 0; font-size: 17px; }
+.topbar p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+.top-actions { display: flex; align-items: center; gap: 12px; }
+.search {
+  width: 225px; background: #f5f6fb; border: 1px solid var(--border);
+  border-radius: 11px; padding: 11px 13px; outline: none;
+}
+.search:focus, .field:focus { border-color: var(--purple); }
+.avatar {
+  display: grid; place-items: center; border-radius: 50%;
+  width: 39px; height: 39px; background: #e8e5ff; color: #5545da;
+  font-weight: 800;
+}
+.menu-toggle { display: none; border: 0; background: transparent; font-size: 23px; }
+.content { padding: 28px 30px 45px; max-width: 1600px; margin: auto; }
+.page { display: none; }
+.page.active { display: block; }
+.page-heading {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 14px; margin-bottom: 23px;
+}
+.page-heading h1 { margin: 0 0 7px; font-size: 25px; letter-spacing: -.7px; }
+.page-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+.btn {
+  border: 0; border-radius: 10px; padding: 11px 16px;
+  font-weight: 700; font-size: 12px; transition: .2s;
+}
+.btn:hover { transform: translateY(-1px); filter: brightness(.98); }
+.btn-primary { color: white; background: linear-gradient(120deg, var(--purple), var(--blue)); }
+.btn-light { background: #efedff; color: #594ae0; }
+.btn-outline { background: white; color: var(--text); border: 1px solid var(--border); }
+.btn-success { background: #e4f8ef; color: #0b9567; }
+.btn-danger { background: #fff0f0; color: #d64a5b; }
+
+/* Dashboard */
+.hero {
+  background: linear-gradient(115deg, #171e42 0%, #4537a9 55%, #4387f6 100%);
+  border-radius: 22px; color: white; overflow: hidden;
+  padding: 29px 30px; display: grid; grid-template-columns: 1.2fr .8fr;
+  gap: 20px; align-items: center; min-height: 255px; position: relative;
+  box-shadow: 0 14px 30px #3d4ba322;
+}
+.hero:after {
+  content: ""; position: absolute; width: 260px; height: 260px;
+  border: 1px solid #ffffff26; border-radius: 50%;
+  right: 8%; top: -100px; box-shadow: 0 0 0 35px #ffffff08, 0 0 0 70px #ffffff06;
+}
+.hero-text { position: relative; z-index: 1; }
+.eyebrow {
+  color: #d9d6ff; font-size: 10px; font-weight: 800;
+  letter-spacing: 2px; text-transform: uppercase;
+}
+.hero h1 { font-size: clamp(25px, 3vw, 35px); line-height: 1.15; margin: 13px 0; }
+.hero p { color: #e0e4ff; max-width: 430px; font-size: 13px; line-height: 1.8; }
+.hero .btn { margin-top: 8px; background: var(--gold); color: #302348; }
+.hero-image {
+  position: relative; z-index: 1; justify-self: end; width: 100%;
+  max-width: 330px; height: 195px; object-fit: cover;
+  border-radius: 16px; border: 3px solid #ffffff55;
+  box-shadow: 0 12px 28px #11193644;
+}
+.stats {
+  display: grid; grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 16px; margin: 22px 0;
+}
+.stat-card, .panel, .program-card, .job-card, .company-card {
+  background: white; border: 1px solid var(--border);
+  border-radius: 16px; box-shadow: var(--shadow);
+}
+.stat-card { padding: 18px; }
+.stat-top { display: flex; align-items: center; justify-content: space-between; }
+.stat-icon {
+  width: 42px; height: 42px; border-radius: 13px;
+  display: grid; place-items: center; font-size: 20px;
+}
+.stat-card h2 { font-size: 27px; margin: 15px 0 5px; }
+.stat-card p { font-size: 12px; color: var(--muted); margin: 0; }
+.stat-note { font-size: 10px; color: var(--green); font-weight: 700; }
+.dashboard-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 18px; }
+.panel { padding: 21px; min-width: 0; }
+.panel-heading {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 10px; margin-bottom: 18px;
+}
+.panel-heading h3 { font-size: 15px; margin: 0; }
+.panel-heading p { font-size: 11px; color: var(--muted); margin: 5px 0 0; }
+.link-btn { border: 0; background: transparent; color: var(--purple); font-size: 12px; font-weight: 700; }
+.progress-row { margin: 18px 0; }
+.progress-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 9px; }
+.progress-label span:last-child { color: var(--muted); }
+.progress { height: 7px; border-radius: 10px; background: #eff0f8; overflow: hidden; }
+.progress div { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--purple), var(--blue)); }
+.event {
+  display: flex; gap: 12px; padding: 13px 0; border-bottom: 1px solid #f0f1f7;
+}
+.event:last-child { border-bottom: 0; }
+.event-date {
+  width: 47px; min-width: 47px; height: 49px; border-radius: 12px;
+  background: #efedff; color: #5e4ce2; display: grid; place-items: center;
+  align-content: center; font-weight: 800;
+}
+.event-date small { font-size: 9px; }
+.event-info strong { font-size: 12px; display: block; margin: 2px 0 5px; }
+.event-info span { font-size: 11px; color: var(--muted); }
+
+/* Cards */
+.card-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.program-card, .job-card { overflow: hidden; transition: .2s; }
+.program-card:hover, .job-card:hover, .company-card:hover {
+  transform: translateY(-3px); box-shadow: 0 14px 32px #29356a15;
+}
+.card-image { width: 100%; height: 155px; object-fit: cover; display: block; }
+.card-body { padding: 17px; }
+.card-body h3 { margin: 11px 0 8px; font-size: 15px; }
+.card-body p { color: var(--muted); font-size: 12px; line-height: 1.7; }
+.card-meta { display: flex; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 11px; margin: 13px 0; }
+.card-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tag {
+  display: inline-block; padding: 6px 9px; border-radius: 20px;
+  font-size: 10px; font-weight: 800; background: #efedff; color: #6555e8;
+}
+.tag.green { background: #e2f8ef; color: #118b61; }
+.tag.gold { background: #fff3db; color: #a96c00; }
+.tag.red { background: #ffe9eb; color: #c63d52; }
+.job-company { display: flex; gap: 11px; align-items: center; }
+.company-logo {
+  display: grid; place-items: center; width: 43px; height: 43px;
+  border-radius: 13px; background: #efedff; font-size: 20px;
+}
+.job-company h3 { margin: 0 0 5px; font-size: 14px; }
+.job-company span { color: var(--muted); font-size: 11px; }
+.job-card .card-body h3 { font-size: 16px; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.field {
+  background: white; border: 1px solid var(--border); border-radius: 10px;
+  padding: 11px 12px; min-width: 0; outline: none; color: var(--text);
+}
+.filter-bar .field { min-width: 160px; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; min-width: 620px; }
+th {
+  text-align: left; color: var(--muted); background: #f8f9fd;
+  font-size: 10px; text-transform: uppercase; letter-spacing: .7px;
+  padding: 14px;
+}
+td { padding: 15px 14px; border-bottom: 1px solid #f0f1f7; font-size: 12px; }
+tr:last-child td { border-bottom: 0; }
+.person { display: flex; gap: 9px; align-items: center; }
+.person-avatar {
+  width: 34px; height: 34px; border-radius: 11px; background: #e8e5ff;
+  color: #5545da; display: grid; place-items: center; font-weight: 800;
+}
+.person strong { display: block; font-size: 12px; }
+.person small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+.table-action { border: 0; border-radius: 8px; padding: 7px 10px; font-size: 11px; font-weight: 700; }
+.empty { text-align: center; color: var(--muted); padding: 30px; font-size: 13px; }
+
+/* Companies / reports */
+.company-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px; }
+.company-card { padding: 20px; transition: .2s; }
+.company-card .company-logo { margin-bottom: 15px; width: 50px; height: 50px; }
+.company-card h3 { margin: 0 0 7px; font-size: 15px; }
+.company-card p { color: var(--muted); font-size: 12px; }
+.report-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px; }
+.report-card { padding: 22px; border-radius: 16px; background: white; border: 1px solid var(--border); }
+.report-card h3 { font-size: 14px; }
+.report-card p { color: var(--muted); font-size: 12px; line-height: 1.7; }
+
+/* Chat */
+.chat-toggle {
+  position: fixed; bottom: 23px; right: 24px; z-index: 40;
+  background: linear-gradient(135deg, var(--purple), var(--blue));
+  color: white; border: 0; border-radius: 30px; padding: 14px 19px;
+  font-weight: 800; box-shadow: 0 9px 28px #6558f555;
+}
+.chat-box {
+  position: fixed; bottom: 84px; right: 24px; z-index: 40;
+  width: 340px; max-width: calc(100vw - 30px); background: white;
+  border-radius: 18px; box-shadow: 0 15px 55px #11193635;
+  overflow: hidden; border: 1px solid var(--border);
+}
+.chat-header {
+  background: linear-gradient(120deg, var(--navy), #4e43b5);
+  color: white; padding: 16px; display: flex; justify-content: space-between; align-items: center;
+}
+.chat-header small { display: block; margin-top: 5px; color: #d6d9ff; font-size: 10px; }
+.chat-header button { border: 0; color: white; background: transparent; font-size: 20px; }
+.chat-messages { height: 245px; overflow-y: auto; padding: 14px; background: #f7f8fd; }
+.bot-message, .user-message {
+  width: fit-content; max-width: 87%; padding: 10px 12px;
+  border-radius: 12px; font-size: 12px; line-height: 1.6; margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+.bot-message { background: #e9e7ff; color: #302d55; border-bottom-left-radius: 4px; }
+.user-message { background: var(--purple); color: white; margin-left: auto; border-bottom-right-radius: 4px; }
+.chat-quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 10px; background: #f7f8fd; }
+.chat-quick button { border: 1px solid #dedbff; background: white; color: #594ae0; padding: 7px 9px; border-radius: 20px; font-size: 10px; }
+.chat-input { display: flex; gap: 7px; padding: 11px; border-top: 1px solid var(--border); }
+.chat-input input { min-width: 0; flex: 1; border: 1px solid var(--border); border-radius: 10px; padding: 10px; outline: none; font-size: 12px; }
+.chat-input button { border: 0; border-radius: 10px; padding: 10px 12px; color: white; background: var(--purple); font-weight: 700; }
+
+/* Modal and footer */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 50; background: #11193688;
+  display: none; align-items: center; justify-content: center; padding: 18px;
+}
+.modal-backdrop.show { display: flex; }
+.modal { background: white; border-radius: 18px; width: 440px; max-width: 100%; padding: 23px; box-shadow: var(--shadow); }
+.modal h3 { margin: 0 0 18px; }
+.form-grid { display: grid; gap: 12px; }
+.form-grid label { font-size: 11px; font-weight: 700; display: grid; gap: 6px; }
+.form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.footer { text-align: center; color: var(--muted); font-size: 11px; padding: 28px 0 0; }
+.db-badge { font-size: 11px; padding: 6px 10px; border-radius: 8px; font-weight: 700; }
+.db-badge.online { background: #e2f8ef; color: #0b9567; }
+.db-badge.offline { background: #fff3db; color: #a96c00; }
+
+@media (max-width: 1150px) {
+  .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .card-grid, .company-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .hero { grid-template-columns: 1fr .7fr; }
+  .hero-image { height: 170px; }
+}
+@media (max-width: 850px) {
+  .sidebar { transform: translateX(-100%); transition: transform .25s; }
+  .sidebar.open { transform: translateX(0); box-shadow: 0 0 0 100vmax #11193666; }
+  .main { margin-left: 0; width: 100%; }
+  .menu-toggle { display: block; }
+  .topbar { padding: 0 18px; }
+  .content { padding: 22px 18px 35px; }
+  .search { width: 155px; }
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 570px) {
+  .topbar { height: 68px; }
+  .topbar p { display: none; }
+  .search { width: 125px; padding: 10px; }
+  .top-actions { gap: 7px; }
+  .avatar { width: 34px; height: 34px; }
+  .hero { grid-template-columns: 1fr; padding: 24px; }
+  .hero-image { justify-self: start; max-width: 100%; height: 150px; }
+  .stats, .card-grid, .company-grid, .report-grid { grid-template-columns: 1fr; }
+  .page-heading h1 { font-size: 22px; }
+  .stat-card { padding: 15px; }
+  .chat-toggle { right: 15px; bottom: 15px; }
+  .chat-box { right: 15px; bottom: 76px; }
+}
+
+/* Separate role login views */
+.login-screen {
+  min-height: 100vh; display: grid; place-items: center; padding: 24px;
+  background: radial-gradient(circle at top right, #e7e9ff 0, transparent 38%), var(--bg);
+}
+.login-card {
+  width: 100%; max-width: 460px; background: white; border: 1px solid var(--border);
+  border-radius: 22px; padding: 30px; box-shadow: 0 18px 55px #11193618;
+}
+.login-brand { display:flex; align-items:center; gap:12px; margin-bottom:24px; }
+.login-brand .brand-icon { flex-shrink:0; }
+.login-brand h2 { margin:0; font-size:20px; color:var(--navy); }
+.login-brand p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+.login-card h1 { font-size:25px; margin:0 0 7px; }
+.login-subtitle { color:var(--muted); font-size:13px; line-height:1.6; margin:0 0 20px; }
+.role-options { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:20px; }
+.role-option {
+  border:1px solid var(--border); border-radius:11px; padding:12px 6px; background:#fff;
+  color:var(--text); font-size:11px; font-weight:800;
+}
+.role-option.active { border-color:var(--purple); background:#efedff; color:#594ae0; }
+.login-fields { display:grid; gap:13px; }
+.login-fields label { display:grid; gap:7px; font-size:12px; font-weight:700; }
+.login-fields input { width:100%; padding:12px; border:1px solid var(--border); border-radius:10px; outline:none; }
+.login-fields input:focus { border-color:var(--purple); }
+.login-submit { width:100%; margin-top:18px; padding:13px; }
+.login-error { color:#c63d52; background:#fff0f0; padding:10px; border-radius:9px; font-size:12px; margin-top:12px; display:none; }
+.login-hint { color:var(--muted); font-size:11px; line-height:1.7; margin-top:17px; padding-top:14px; border-top:1px solid var(--border); }
+.logout-btn { white-space:nowrap; }
+.user-label { font-size:12px; font-weight:700; color:var(--text); }
+.app { display:none; }
+.app.logged-in { display:flex; }
+@media (max-width:480px) {
+  .login-card { padding:22px; }
+  .role-options { gap:5px; }
+  .role-option { font-size:10px; }
+  .user-label { display:none; }
+}
+</style>
+</head>
+
+<body>
+
+<section class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="brand-icon">🎓</div>
+      <div><h2>CampusConnect</h2><p>CAREERS • SKILLS • FUTURE</p></div>
+    </div>
+    <h1>Welcome back 👋</h1>
+    <p class="login-subtitle">Choose your portal view and sign in with your role-specific ID and password.</p>
+    <div class="role-options" aria-label="Choose login role">
+      <button class="role-option active" type="button" data-role-choice="student" onclick="selectLoginRole('student')">🎓 Student</button>
+      <button class="role-option" type="button" data-role-choice="coordinator" onclick="selectLoginRole('coordinator')">🗂 Coordinator</button>
+      <button class="role-option" type="button" data-role-choice="trainer" onclick="selectLoginRole('trainer')">📚 Trainer</button>
+    </div>
+    <form id="loginForm" class="login-fields">
+      <label>Login ID
+        <input id="loginId" name="loginId" autocomplete="username" placeholder="Enter your login ID" required>
+      </label>
+      <label>Password
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+      </label>
+      <button class="btn btn-primary login-submit" type="submit">Login to CampusConnect →</button>
+    </form>
+    <div id="loginError" class="login-error" role="alert">Incorrect login ID or password for this role.</div>
+    <div class="login-hint">
+      <strong>Demo login credentials</strong><br>
+      Student: <code>STU001</code> / <code>student123</code><br>
+      Coordinator: <code>COORD001</code> / <code>coord123</code><br>
+      Trainer: <code>TRAIN001</code> / <code>trainer123</code>
+    </div>
+  </div>
+</section>
+
+<div class="app" id="portalApp">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">🎓</div>
+      <div><h2>CampusConnect</h2><small>CAREERS • SKILLS • FUTURE</small></div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+    <button class="nav-btn" data-page="training"><span class="nav-icon">📚</span>Training Programs</button>
+    <button class="nav-btn" data-page="attendance"><span class="nav-icon">☑</span>Attendance</button>
+    <button class="nav-btn" data-page="assessments"><span class="nav-icon">✎</span>Assessments</button>
+
+    <div class="nav-label">CAREER CENTER</div>
+    <button class="nav-btn" data-page="jobs"><span class="nav-icon">💼</span>Job Opportunities</button>
+    <button class="nav-btn" data-page="applications"><span class="nav-icon">📨</span>My Applications</button>
+    <button class="nav-btn" data-page="interviews"><span class="nav-icon">📅</span>Interview Schedule</button>
+
+    <div class="nav-label">MANAGEMENT</div>
+    <button class="nav-btn" data-page="students"><span class="nav-icon">👥</span>Students</button>
+    <button class="nav-btn" data-page="companies"><span class="nav-icon">🏢</span>Companies & Drives</button>
+    <button class="nav-btn" data-page="reports"><span class="nav-icon">📊</span>Reports</button>
+    <button class="nav-btn" data-page="database" onclick="loadDatabaseInspector()"><span class="nav-icon">🗄</span>Live Database</button>
+
+    <div class="sidebar-bottom">
+      <strong>✨ Your future starts here</strong>
+      <span>Build skills, discover opportunities, and take the next step in your career.</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <div><h3 id="topTitle">Dashboard</h3><p>Student Placement & Training Management</p></div>
+      </div>
+      <div class="top-actions">
+        <span id="dbStatusBadge" class="db-badge offline">● Standalone Mode</span>
+        <input class="search" id="globalSearch" placeholder="⌕ Search..." aria-label="Search portal">
+        <button class="btn btn-outline" onclick="showNotifications()" title="Notifications">🔔</button>
+        <span class="user-label" id="signedInName">Magdelin Stefey</span>
+        <div class="avatar" id="userAvatar" title="Signed-in account">MS</div>
+        <button class="btn btn-outline logout-btn" onclick="logoutPortal()">Log out</button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <div class="hero">
+          <div class="hero-text">
+            <div class="eyebrow">YOUR CAREER, YOUR JOURNEY</div>
+            <h1>Turn your potential<br>into your profession.</h1>
+            <p>Discover industry-ready training, connect with leading companies, and prepare for your dream career — all in one place.</p>
+            <button class="btn" onclick="showPage('jobs')">Explore opportunities →</button>
+          </div>
+          <img class="hero-image"
+            src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=85"
+            alt="University students on campus">
+        </div>
+
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-top"><div class="stat-icon" style="background:#efedff">🎓</div><span class="stat-note">↗ Active</span></div>
+            <h2 id="statStudents">1,248</h2><p>Registered Students</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><div class="stat-icon" style="background:#e2f8ef">💼</div><span class="stat-note">↗ Hiring</span></div>
+            <h2 id="statJobs">24</h2><p>Open Job Opportunities</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><div class="stat-icon" style="background:#fff3db">🏢</div><span class="stat-note">Partners</span></div>
+            <h2 id="statCompanies">18</h2><p>Partner Companies</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><div class="stat-icon" style="background:#e6f2ff">🏆</div><span class="stat-note">This season</span></div>
+            <h2 id="statPlaced">186</h2><p>Students Placed</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="panel">
+            <div class="panel-heading">
+              <div><h3>Training Progress</h3><p>Sample student skill development</p></div>
+              <button class="link-btn" onclick="showPage('training')">View programs →</button>
+            </div>
+            <div id="dashboardProgress"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-heading"><div><h3>Upcoming Events</h3><p>Important dates to remember</p></div></div>
+            <div id="dashboardEvents"></div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:18px">
+          <div class="panel-heading"><div><h3>Featured Opportunities</h3><p>Explore selected roles from our hiring partners</p></div><button class="link-btn" onclick="showPage('jobs')">All jobs →</button></div>
+          <div class="card-grid" id="featuredJobs"></div>
+        </div>
+      </section>
+
+      <!-- TRAINING -->
+      <section class="page" id="page-training">
+        <div class="page-heading"><div><h1>Training Programs 📚</h1><p>Develop the skills employers are looking for.</p></div><button class="btn btn-primary" onclick="openModal('training')">+ Add Program</button></div>
+        <div class="filter-bar"><input class="field" id="trainingFilter" placeholder="Search programs..." oninput="renderTraining()"><select class="field" id="trainingCategory" onchange="renderTraining()"><option value="">All categories</option><option>Technical</option><option>Soft Skills</option><option>Career Prep</option></select></div>
+        <div class="card-grid" id="trainingGrid"></div>
+      </section>
+
+      <!-- ATTENDANCE -->
+      <section class="page" id="page-attendance">
+        <div class="page-heading"><div><h1>Attendance ☑</h1><p>Track participation in training sessions.</p></div><button class="btn btn-primary" onclick="markAttendance()">+ Mark Attendance</button></div>
+        <div class="stats">
+          <div class="stat-card"><div class="stat-icon" style="background:#e2f8ef">✓</div><h2 id="attendanceRate">92%</h2><p>Average Attendance</p></div>
+          <div class="stat-card"><div class="stat-icon" style="background:#efedff">👥</div><h2 id="attendanceCount">5</h2><p>Student Records</p></div>
+        </div>
+        <div class="panel"><div class="panel-heading"><h3>Attendance Records</h3><button class="btn btn-outline" onclick="exportCSV('attendance')">Export CSV</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Student</th><th>Training</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="attendanceTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- ASSESSMENTS -->
+      <section class="page" id="page-assessments">
+        <div class="page-heading"><div><h1>Assessments & Progress ✎</h1><p>Review student performance and skill development.</p></div><button class="btn btn-primary" onclick="openModal('assessment')">+ Add Assessment</button></div>
+        <div class="panel"><div class="panel-heading"><h3>Assessment Results</h3><button class="btn btn-outline" onclick="exportCSV('assessments')">Export CSV</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Student</th><th>Assessment</th><th>Score</th><th>Grade</th><th>Action</th></tr></thead><tbody id="assessmentTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- JOBS -->
+      <section class="page" id="page-jobs">
+        <div class="page-heading"><div><h1>Job Opportunities 💼</h1><p>Find roles that match your skills and career goals.</p></div><button class="btn btn-primary" onclick="openModal('job')">+ Add Job</button></div>
+        <div class="filter-bar"><input class="field" id="jobFilter" placeholder="Search role or company..." oninput="renderJobs()"><select class="field" id="jobType" onchange="renderJobs()"><option value="">All job types</option><option>Full-time</option><option>Internship</option></select></div>
+        <div class="card-grid" id="jobsGrid"></div>
+      </section>
+
+      <!-- APPLICATIONS -->
+      <section class="page" id="page-applications">
+        <div class="page-heading"><div><h1>My Applications 📨</h1><p>Keep track of your placement applications.</p></div><button class="btn btn-outline" onclick="exportCSV('applications')">Export CSV</button></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Company</th><th>Position</th><th>Applied On</th><th>Status</th><th>Action</th></tr></thead><tbody id="applicationsTable"></tbody></table></div></div>
+      </section>
+
+      <!-- INTERVIEWS -->
+      <section class="page" id="page-interviews">
+        <div class="page-heading"><div><h1>Interview Schedule 📅</h1><p>Prepare for upcoming placement interviews.</p></div><button class="btn btn-primary" onclick="openModal('interview')">+ Add Interview</button></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Student</th><th>Company</th><th>Position</th><th>Date & Time</th><th>Status</th></tr></thead><tbody id="interviewsTable"></tbody></table></div></div>
+      </section>
+
+      <!-- STUDENTS -->
+      <section class="page" id="page-students">
+        <div class="page-heading"><div><h1>Student Directory 👥</h1><p>Manage student profiles and placement readiness.</p></div><button class="btn btn-primary" onclick="openModal('student')">+ Add Student</button></div>
+        <div class="filter-bar"><input class="field" id="studentFilter" placeholder="Search students..." oninput="renderStudents()"><button class="btn btn-outline" onclick="exportCSV('students')">Export CSV</button></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Student</th><th>Department</th><th>Year</th><th>CGPA</th><th>Placement Status</th></tr></thead><tbody id="studentsTable"></tbody></table></div></div>
+      </section>
+
+      <!-- COMPANIES -->
+      <section class="page" id="page-companies">
+        <div class="page-heading"><div><h1>Companies & Drives 🏢</h1><p>Explore hiring partners and their recruitment drives.</p></div><button class="btn btn-primary" onclick="openModal('company')">+ Add Company</button></div>
+        <div class="company-grid" id="companyGrid"></div>
+        <div class="panel" style="margin-top:20px"><div class="panel-heading"><h3>Placement Drives</h3></div><div class="table-wrap"><table><thead><tr><th>Company</th><th>Role</th><th>Eligibility</th><th>Last Date</th><th>Status</th></tr></thead><tbody id="drivesTable"></tbody></table></div></div>
+      </section>
+
+      <!-- REPORTS -->
+      <section class="page" id="page-reports">
+        <div class="page-heading"><div><h1>Reports & Analytics 📊</h1><p>Understand placement performance at a glance.</p></div><button class="btn btn-primary" onclick="window.print()">Print Report</button></div>
+        <div class="stats">
+          <div class="stat-card"><div class="stat-icon" style="background:#e2f8ef">🏆</div><h2 id="reportPlaced">186</h2><p>Students Placed</p></div>
+          <div class="stat-card"><div class="stat-icon" style="background:#efedff">📨</div><h2 id="reportApplications">0</h2><p>Applications</p></div>
+          <div class="stat-card"><div class="stat-icon" style="background:#fff3db">💼</div><h2 id="reportJobs">0</h2><p>Listed Opportunities</p></div>
+        </div>
+        <div class="report-grid">
+          <div class="report-card"><div class="stat-icon" style="background:#efedff">📈</div><h3>Placement Overview</h3><p>Track placement activity and student outcomes.</p><button class="btn btn-light" onclick="exportCSV('students')">Export Students</button></div>
+          <div class="report-card"><div class="stat-icon" style="background:#e2f8ef">📚</div><h3>Training Performance</h3><p>Review training participation, attendance, and assessment scores.</p><button class="btn btn-light" onclick="showPage('assessments')">View assessments</button></div>
+          <div class="report-card"><div class="stat-icon" style="background:#fff3db">🏢</div><h3>Recruitment Activity</h3><p>Review listed companies, open roles, and student applications.</p><button class="btn btn-light" onclick="showPage('applications')">View applications</button></div>
+        </div>
+      </section>
+
+      <!-- LIVE BACKEND DATABASE INSPECTOR -->
+      <section class="page" id="page-database">
+        <div class="page-heading">
+          <div>
+            <h1>Backend Database Inspector 🗄</h1>
+            <p id="dbMetaInfo">Live SQLite relational tables & persisted records</p>
+          </div>
+          <button class="btn btn-primary" onclick="loadDatabaseInspector()">↻ Refresh DB Tables</button>
+        </div>
+        <div id="dbTablesContainer" style="display:grid; gap:20px;"></div>
+      </section>
+
+      <div class="footer">© 2026 CampusConnect • Student Placement & Training Management Portal</div>
+    </div>
+  </main>
+</div>
+
+<!-- CHAT WIDGET -->
+<button class="chat-toggle" id="chatToggle" onclick="toggleChat()">💬 Chat with us</button>
+<div class="chat-box" id="chatBox" style="display:none">
+  <div class="chat-header">
+    <div><strong>CampusConnect Assistant</strong><small>● Online • Portal assistant</small></div>
+    <button onclick="toggleChat()" aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="bot-message">Hi there! 👋 Welcome to CampusConnect. How can I help you today?</div>
+  </div>
+  <div class="chat-quick">
+    <button onclick="quickChat('Find jobs')">Find jobs</button>
+    <button onclick="quickChat('Training schedule')">Training</button>
+    <button onclick="quickChat('Application status')">Application status</button>
+  </div>
+  <form class="chat-input" id="chatForm">
+    <input id="chatInput" placeholder="Ask about jobs or training..." autocomplete="off" aria-label="Chat message">
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<!-- REUSABLE MODAL -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <h3 id="modalTitle">Add record</h3>
+    <form id="modalForm" class="form-grid"></form>
+  </div>
+</div>
+
+<script>
+const API_BASE = "http://localhost:5000/api";
+let backendOnline = false;
+
+// ---------------- ROLE-SPECIFIC LOGIN ----------------
+const demoAccounts = {
+  student: { id: "STU001", password: "student123", name: "Magdelin Stefey" },
+  coordinator: { id: "COORD001", password: "coord123", name: "Placement Coordinator" },
+  trainer: { id: "TRAIN001", password: "trainer123", name: "Trainer" }
+};
+let selectedLoginRole = "student";
+let currentUserRole = "";
+
+function selectLoginRole(role) {
+  selectedLoginRole = role;
+  document.querySelectorAll("[data-role-choice]").forEach(button => {
+    button.classList.toggle("active", button.dataset.roleChoice === role);
+  });
+  document.getElementById("loginError").style.display = "none";
+  document.getElementById("loginId").value = "";
+  document.getElementById("loginPassword").value = "";
+  document.getElementById("loginId").focus();
+}
+
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+  const enteredId = document.getElementById("loginId").value.trim();
+  const enteredPassword = document.getElementById("loginPassword").value;
+
+  let authenticatedUser = null;
+
+  if (backendOnline) {
+    try {
+      const res = await fetch(`${API_BASE}/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: enteredId, password: enteredPassword, role: selectedLoginRole })
+      });
+      if (res.ok) {
+        const payload = await res.json();
+        authenticatedUser = payload.user;
+      } else {
+        document.getElementById("loginError").style.display = "block";
+        return;
+      }
+    } catch (err) {
+      console.warn("Login fallback to local check");
+    }
+  }
+
+  if (!authenticatedUser) {
+    const account = demoAccounts[selectedLoginRole];
+    if (enteredId !== account.id || enteredPassword !== account.password) {
+      document.getElementById("loginError").style.display = "block";
+      return;
+    }
+    authenticatedUser = account;
+  }
+
+  currentUserRole = selectedLoginRole;
+  document.getElementById("loginError").style.display = "none";
+  document.getElementById("loginScreen").style.display = "none";
+  const app = document.getElementById("portalApp");
+  app.classList.add("logged-in");
+  document.getElementById("signedInName").textContent = authenticatedUser.name;
+  document.getElementById("userAvatar").textContent = authenticatedUser.name.split(/\s+/).map(part => part[0]).slice(0,2).join("").toUpperCase();
+  applyRoleView();
+  showPage("dashboard");
+});
+
+function applyRoleView() {
+  const rolePages = {
+    student: ["dashboard", "training", "attendance", "assessments", "jobs", "applications", "interviews", "database"],
+    coordinator: ["dashboard", "students", "companies", "jobs", "applications", "interviews", "reports", "database"],
+    trainer: ["dashboard", "training", "attendance", "assessments", "students", "database"]
+  };
+
+  document.querySelectorAll(".nav-btn").forEach(button => {
+    button.style.display = rolePages[currentUserRole].includes(button.dataset.page) ? "flex" : "none";
+  });
+  document.querySelectorAll(".nav-label").forEach(label => {
+    let next = label.nextElementSibling;
+    let visible = false;
+    while (next && !next.classList.contains("nav-label") && !next.classList.contains("sidebar-bottom")) {
+      if (next.classList.contains("nav-btn") && next.style.display !== "none") visible = true;
+      next = next.nextElementSibling;
+    }
+    label.style.display = visible ? "block" : "none";
+  });
+
+  document.querySelectorAll(".page-heading .btn").forEach(button => button.style.display = "none");
+  document.querySelector("#page-database .page-heading .btn").style.display = "inline-block";
+  document.querySelectorAll("#page-attendance .panel-heading .btn, #page-assessments .panel-heading .btn, #page-students .filter-bar .btn").forEach(button => button.style.display = "none");
+
+  if (currentUserRole === "student") {
+    document.querySelector("#page-training .page-heading p").textContent = "Explore learning programs and continue building your skills.";
+    document.querySelector("#page-attendance .page-heading p").textContent = "Review your own training attendance records.";
+    document.querySelector("#page-assessments .page-heading p").textContent = "Check your assessment scores and progress.";
+    document.querySelector("#page-applications .page-heading p").textContent = "Track the jobs you have applied for and their status.";
+    document.querySelector("#page-interviews .page-heading p").textContent = "View your upcoming interview dates and details.";
+    document.querySelector("#page-dashboard .eyebrow").textContent = "YOUR PERSONAL CAREER SPACE";
+    document.querySelector("#page-dashboard .hero h1").innerHTML = "Welcome, " + escapeHTML(demoAccounts.student.name.split(" ")[0]) + "!<br>Build your future.";
+    document.querySelector("#page-dashboard .hero p").textContent = "See your learning progress, check your results, discover suitable opportunities, and prepare for interviews.";
+    document.querySelector("#page-dashboard .hero .btn").textContent = "Explore jobs →";
+    document.querySelector("#page-dashboard .hero .btn").onclick = () => showPage("jobs");
+    document.querySelector("#page-dashboard .panel-heading p").textContent = "Your learning journey";
+    document.querySelector("#page-dashboard .panel-heading button").textContent = "My programs →";
+    document.querySelector("#page-dashboard .panel-heading button").onclick = () => showPage("training");
+    document.querySelector("#page-dashboard .stats .stat-card:nth-child(1) p").textContent = "My Training Programs";
+    document.querySelector("#page-dashboard .stats .stat-card:nth-child(1) h2").textContent = data.training.length;
+    document.querySelector("#page-dashboard .stats .stat-card:nth-child(2) p").textContent = "Open Job Opportunities";
+    document.querySelector("#page-dashboard .stats .stat-card:nth-child(2) h2").textContent = data.jobs.length;
+    document.querySelector("#page-dashboard .stats .stat-card:nth-child(3) p").textContent = "My Applications";
+    document.querySelector("#page-dashboard .stats .stat-card:nth-child(3) h2").textContent = data.applications.filter(a => a.student === demoAccounts.student.name).length;
+    document.querySelector("#page-dashboard .stats .stat-card:nth-child(4) p").textContent = "My Interviews";
+    document.querySelector("#page-dashboard .stats .stat-card:nth-child(4) h2").textContent = data.interviews.filter(i => i.student === demoAccounts.student.name).length;
+    document.querySelector("#page-dashboard .dashboard-grid .panel:first-child .panel-heading h3").textContent = "My Learning Progress";
+    document.querySelector("#page-dashboard .dashboard-grid .panel:nth-child(2) .panel-heading h3").textContent = "My Upcoming Interviews";
+    document.querySelector("#page-dashboard .dashboard-grid .panel:nth-child(2) .panel-heading p").textContent = "Your scheduled placement activities";
+    document.querySelector("#page-dashboard .panel[style*='margin-top:18px']").style.display = "block";
+    document.querySelector("#page-dashboard .panel[style*='margin-top:18px'] .panel-heading h3").textContent = "Recommended Opportunities";
+    document.querySelector("#page-dashboard .panel[style*='margin-top:18px'] .panel-heading p").textContent = "Explore roles you may want to apply for";
+    document.querySelector("#page-dashboard .panel[style*='margin-top:18px'] .panel-heading button").style.display = "inline-block";
+  } else if (currentUserRole === "coordinator") {
+    document.querySelector("#page-dashboard .eyebrow").textContent = "PLACEMENT OPERATIONS";
+    document.querySelector("#page-dashboard .hero h1").innerHTML = "Coordinate talent.<br>Connect careers.";
+    document.querySelector("#page-dashboard .hero p").textContent = "Oversee student readiness, employer partnerships, recruitment drives, applications, and placement outcomes.";
+    document.querySelector("#page-dashboard .hero .btn").textContent = "View placement reports →";
+    document.querySelector("#page-dashboard .hero .btn").onclick = () => showPage("reports");
+    document.querySelector("#page-dashboard .stats .stat-card:nth-child(1) p").textContent = "Registered Students";
+    document.querySelector("#page-dashboard .stats .stat-card:nth-child(2) p").textContent = "Open Job Opportunities";
+    document.querySelector("#page-dashboard .stats .stat-card:nth-child(3) p").textContent = "Hiring Partners";
+    document.querySelector("#page-dashboard .stats .stat-card:nth-child(4) p").textContent = "Students Placed";
+    document.querySelector("#page-dashboard .dashboard-grid .panel:first-child .panel-heading h3").textContent = "Training Readiness Overview";
+    document.querySelector("#page-dashboard .dashboard-grid .panel:first-child .panel-heading p").textContent = "Monitor skill-development progress";
+    document.querySelector("#page-dashboard .dashboard-grid .panel:nth-child(2) .panel-heading h3").textContent = "Recruitment Calendar";
+    document.querySelector("#page-dashboard .dashboard-grid .panel:nth-child(2) .panel-heading p").textContent = "Upcoming drives and career events";
+    document.querySelector("#page-dashboard .panel[style*='margin-top:18px']").style.display = "block";
+    document.querySelector("#page-dashboard .panel[style*='margin-top:18px'] .panel-heading h3").textContent = "Featured Hiring Opportunities";
+    document.querySelector("#page-dashboard .panel[style*='margin-top:18px'] .panel-heading p").textContent = "Review current employer requirements";
+    document.querySelector("#page-dashboard .panel[style*='margin-top:18px'] .panel-heading button").style.display = "inline-block";
+    document.querySelector("#page-jobs .page-heading .btn").style.display = "inline-block";
+    document.querySelector("#page-students .page-heading .btn").style.display = "inline-block";
+    document.querySelector("#page-companies .page-heading .btn").style.display = "inline-block";
+    document.querySelector("#page-interviews .page-heading .btn").style.display = "inline-block";
+    document.querySelector("#page-reports .page-heading .btn").style.display = "inline-block";
+    document.querySelector("#page-students .filter-bar .btn").style.display = "inline-block";
+    document.querySelector("#page-applications .page-heading p").textContent = "Review candidate applications and update recruitment outcomes.";
+  } else if (currentUserRole === "trainer") {
+    document.querySelector("#page-dashboard .eyebrow").textContent = "TRAINING & LEARNER SUPPORT";
+    document.querySelector("#page-dashboard .hero h1").innerHTML = "Help learners grow.<br>Track every milestone.";
+    document.querySelector("#page-dashboard .hero p").textContent = "Manage training sessions, record attendance, assess learner performance, and monitor student progress.";
+    document.querySelector("#page-dashboard .hero .btn").textContent = "Manage training →";
+    document.querySelector("#page-dashboard .hero .btn").onclick = () => showPage("training");
+    document.querySelector("#page-dashboard .stats .stat-card:nth-child(1) p").textContent = "Training Programs";
+    document.querySelector("#page-dashboard .stats .stat-card:nth-child(1) h2").textContent = data.training.length;
+    document.querySelector("#page-dashboard .stats .stat-card:nth-child(2) p").textContent = "Attendance Records";
+    document.querySelector("#page-dashboard .stats .stat-card:nth-child(2) h2").textContent = data.attendance.length;
+    document.querySelector("#page-dashboard .stats .stat-card:nth-child(3) p").textContent = "Assessments";
+    document.querySelector("#page-dashboard .stats .stat-card:nth-child(3) h2").textContent = data.assessments.length;
+    document.querySelector("#page-dashboard .stats .stat-card:nth-child(4) p").textContent = "Learners";
+    document.querySelector("#page-dashboard .stats .stat-card:nth-child(4) h2").textContent = data.students.length;
+    document.querySelector("#page-dashboard .dashboard-grid .panel:first-child .panel-heading h3").textContent = "Program Progress";
+    document.querySelector("#page-dashboard .dashboard-grid .panel:first-child .panel-heading p").textContent = "Monitor your assigned training programs";
+    document.querySelector("#page-dashboard .dashboard-grid .panel:nth-child(2) .panel-heading h3").textContent = "Training Calendar";
+    document.querySelector("#page-dashboard .dashboard-grid .panel:nth-child(2) .panel-heading p").textContent = "Sessions and learner activities";
+    document.querySelector("#page-dashboard .panel[style*='margin-top:18px']").style.display = "none";
+    document.querySelector("#page-training .page-heading .btn").style.display = "inline-block";
+    document.querySelector("#page-attendance .page-heading .btn").style.display = "inline-block";
+    document.querySelector("#page-assessments .page-heading .btn").style.display = "inline-block";
+    document.querySelector("#page-attendance .panel-heading .btn").style.display = "inline-block";
+    document.querySelector("#page-assessments .panel-heading .btn").style.display = "inline-block";
+    document.querySelector("#page-students .filter-bar .btn").style.display = "inline-block";
+    document.querySelector("#page-students .page-heading .btn").style.display = "none";
+    document.querySelector("#page-students .page-heading p").textContent = "View learner profiles to support training and skill development.";
+  }
+
+  document.getElementById("globalSearch").placeholder = currentUserRole === "student" ? "Search jobs / training..." : currentUserRole === "trainer" ? "Search learners / training..." : "Search placement records...";
+  renderAttendance(); renderAssessments(); renderApplications(); renderInterviews(); renderJobs(); renderTraining(); renderDashboard();
+}
+
+function logoutPortal() {
+  currentUserRole = "";
+  document.getElementById("portalApp").classList.remove("logged-in");
+  document.getElementById("loginScreen").style.display = "grid";
+  document.getElementById("loginPassword").value = "";
+  document.getElementById("loginId").value = "";
+  selectLoginRole("student");
+}
+
+// ---------------- SAMPLE DATA (FALLBACK WHEN BACKEND OFFLINE) ----------------
+const data = {
+  training: [
+    {id:1,title:"Full Stack Web Development",category:"Technical",duration:"6 weeks",trainer:"Arun Kumar",progress:75,description:"Learn HTML, CSS, JavaScript, and modern web development.",image:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80"},
+    {id:2,title:"Communication & Leadership",category:"Soft Skills",duration:"3 weeks",trainer:"Priya Sharma",progress:60,description:"Build confidence, teamwork, presentation, and communication skills.",image:"https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=80"},
+    {id:3,title:"Aptitude & Interview Prep",category:"Career Prep",duration:"4 weeks",trainer:"Karthik Raj",progress:85,description:"Practice aptitude tests, resume writing, and mock interviews.",image:"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80"},
+    {id:4,title:"Python & Data Analytics",category:"Technical",duration:"5 weeks",trainer:"Meena Ravi",progress:45,description:"Explore Python programming, data analysis, and visualization.",image:"https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80"},
+    {id:5,title:"Resume & Career Workshop",category:"Career Prep",duration:"2 weeks",trainer:"Placement Cell",progress:30,description:"Create a strong resume and prepare for employer conversations.",image:"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=80"}
+  ],
+  jobs: [
+    {id:1,company:"Tata Consultancy Services",role:"Graduate Trainee",type:"Full-time",salary:"₹3.5–4.5 LPA",location:"Chennai",eligibility:"B.E / B.Tech / BCA",logo:"🔷",color:"#e9edff",deadline:"2026-11-15",description:"Start your career with technology and business projects."},
+    {id:2,company:"Infosys",role:"Systems Engineer",type:"Full-time",salary:"₹3.6–5 LPA",location:"Chennai / Bengaluru",eligibility:"Relevant degree; coding skills",logo:"🔶",color:"#fff0dd",deadline:"2026-11-20",description:"Work on software development, testing, and digital solutions."},
+    {id:3,company:"Zoho",role:"Software Developer Intern",type:"Internship",salary:"₹15,000/month",location:"Chennai",eligibility:"Programming fundamentals",logo:"🟠",color:"#fff0e7",deadline:"2026-11-10",description:"Build software products and strengthen your development skills."},
+    {id:4,company:"Accenture",role:"Associate Software Engineer",type:"Full-time",salary:"₹4–6 LPA",location:"Multiple locations",eligibility:"Graduating students",logo:"🟣",color:"#f0eaff",deadline:"2026-11-25",description:"Collaborate with teams on technology and business solutions."},
+    {id:5,company:"Freshworks",role:"Product Support Intern",type:"Internship",salary:"₹18,000/month",location:"Chennai",eligibility:"Good communication skills",logo:"🟢",color:"#e3f8ed",deadline:"2026-11-18",description:"Help customers and learn modern software support practices."},
+    {id:6,company:"HCLTech",role:"Graduate Engineer Trainee",type:"Full-time",salary:"₹3.5–4.5 LPA",location:"Chennai",eligibility:"B.E / B.Tech",logo:"🔵",color:"#e5f2ff",deadline:"2026-12-01",description:"Develop your technical skills through enterprise projects."}
+  ],
+  students: [
+    {id:1,name:"Aarav Kumar",email:"aarav@example.com",department:"CSE",year:"Final Year",cgpa:"8.7",status:"Eligible"},
+    {id:2,name:"Diya Sharma",email:"diya@example.com",department:"IT",year:"Final Year",cgpa:"9.1",status:"Placed"},
+    {id:3,name:"Rohan Raj",email:"rohan@example.com",department:"ECE",year:"Final Year",cgpa:"8.2",status:"Eligible"},
+    {id:4,name:"Ananya Devi",email:"ananya@example.com",department:"CSE",year:"Third Year",cgpa:"8.9",status:"Training"},
+    {id:5,name:"Vikram S",email:"vikram@example.com",department:"IT",year:"Final Year",cgpa:"7.8",status:"Eligible"}
+  ],
+  companies: [
+    {id:1,name:"Tata Consultancy Services",industry:"IT Services",roles:4,logo:"🔷",color:"#e9edff"},
+    {id:2,name:"Infosys",industry:"Technology",roles:3,logo:"🔶",color:"#fff0dd"},
+    {id:3,name:"Zoho",industry:"Software Products",roles:2,logo:"🟠",color:"#fff0e7"},
+    {id:4,name:"Accenture",industry:"Consulting & Technology",roles:5,logo:"🟣",color:"#f0eaff"},
+    {id:5,name:"Freshworks",industry:"SaaS Products",roles:2,logo:"🟢",color:"#e3f8ed"},
+    {id:6,name:"HCLTech",industry:"IT Services",roles:4,logo:"🔵",color:"#e5f2ff"}
+  ],
+  attendance: [
+    {id:1,student:"Aarav Kumar",training:"Web Development",date:"2026-10-22",status:"Present"},
+    {id:2,student:"Diya Sharma",training:"Aptitude Training",date:"2026-10-22",status:"Present"},
+    {id:3,student:"Rohan Raj",training:"Python Analytics",date:"2026-10-23",status:"Absent"},
+    {id:4,student:"Ananya Devi",training:"Communication Skills",date:"2026-10-23",status:"Present"},
+    {id:5,student:"Vikram S",training:"Web Development",date:"2026-10-24",status:"Present"},
+    {id:6,student:"Magdelin Stefey",training:"Full Stack Web Development",date:"2026-10-24",status:"Present"}
+  ],
+  assessments: [
+    {id:1,student:"Aarav Kumar",name:"Web Development Quiz",score:88},
+    {id:2,student:"Diya Sharma",name:"Aptitude Assessment",score:94},
+    {id:3,student:"Rohan Raj",name:"Python Basics",score:72},
+    {id:4,student:"Ananya Devi",name:"Communication Skills",score:91},
+    {id:5,student:"Vikram S",name:"Coding Challenge",score:78},
+    {id:6,student:"Magdelin Stefey",name:"Web Development Fundamentals",score:86}
+  ],
+  applications: [
+    {id:1,student:"Magdelin Stefey",company:"Infosys",role:"Systems Engineer",date:"2026-10-21",status:"Under Review"},
+    {id:2,student:"Magdelin Stefey",company:"Zoho",role:"Software Developer Intern",date:"2026-10-24",status:"Shortlisted"}
+  ],
+  interviews: [
+    {id:1,student:"Diya Sharma",company:"Infosys",role:"Systems Engineer",date:"2026-11-03T10:00",status:"Scheduled"},
+    {id:2,student:"Aarav Kumar",company:"Tata Consultancy Services",role:"Graduate Trainee",date:"2026-11-05T14:00",status:"Scheduled"},
+    {id:3,student:"Magdelin Stefey",company:"Zoho",role:"Software Developer Intern",date:"2026-11-10T11:00",status:"Scheduled"}
+  ]
+};
+
+let nextId = 100;
+let activeModalType = "";
+
+// ---------------- NAVIGATION ----------------
+function showPage(name) {
+  if (currentUserRole) {
+    const allowed = {
+      student: ["dashboard","training","attendance","assessments","jobs","applications","interviews","database"],
+      coordinator: ["dashboard","students","companies","jobs","applications","interviews","reports","database"],
+      trainer: ["dashboard","training","attendance","assessments","students","database"]
+    };
+    if (!allowed[currentUserRole].includes(name)) name = "dashboard";
+  }
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("page-" + name).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.page === name));
+  const activeButton = document.querySelector('.nav-btn[data-page="' + name + '"]');
+  document.getElementById("topTitle").textContent = activeButton ? activeButton.textContent.trim() : name;
+  const subtitle = {student:"Your student account", coordinator:"Placement management", trainer:"Training management"};
+  document.querySelector(".topbar-left p").textContent = subtitle[currentUserRole] || "Student Placement & Training Management";
+  document.getElementById("sidebar").classList.remove("open");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (btn.dataset.page !== "database") showPage(btn.dataset.page);
+  });
+});
+function toggleSidebar() { document.getElementById("sidebar").classList.toggle("open"); }
+
+// ---------------- HELPERS ----------------
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[ch]);
+}
+function statusTag(status) {
+  let cls = "tag";
+  if (/placed|present|shortlisted|eligible|completed|selected/i.test(status)) cls += " green";
+  else if (/absent|rejected/i.test(status)) cls += " red";
+  else if (/review|training|scheduled|pending/i.test(status)) cls += " gold";
+  return '<span class="' + cls + '">' + escapeHTML(status) + '</span>';
+}
+function initials(name) {
+  return name.split(/\s+/).map(x => x[0]).slice(0,2).join("").toUpperCase();
+}
+function emptyRow(cols, text) {
+  return '<tr><td colspan="' + cols + '" class="empty">' + escapeHTML(text) + '</td></tr>';
+}
+function updateStats() {
+  document.getElementById("statJobs").textContent = data.jobs.length;
+  document.getElementById("statCompanies").textContent = data.companies.length;
+  document.getElementById("attendanceCount").textContent = data.attendance.length;
+  document.getElementById("attendanceRate").textContent =
+    Math.round(data.attendance.filter(a => a.status === "Present").length / Math.max(1,data.attendance.length) * 100) + "%";
+  document.getElementById("reportApplications").textContent = data.applications.length;
+  document.getElementById("reportJobs").textContent = data.jobs.length;
+  document.getElementById("reportPlaced").textContent = 186 + data.students.filter(s => s.status === "Placed").length - 1;
+}
+
+// ---------------- DASHBOARD ----------------
+function renderDashboard() {
+  document.getElementById("dashboardProgress").innerHTML = data.training.slice(0,4).map(t => `
+    <div class="progress-row">
+      <div class="progress-label"><strong>${escapeHTML(t.title)}</strong><span>${t.progress}%</span></div>
+      <div class="progress"><div style="width:${Math.min(100,Math.max(0,t.progress))}%"></div></div>
+    </div>`).join("");
+
+  document.getElementById("dashboardEvents").innerHTML = `
+    <div class="event"><div class="event-date"><small>NOV</small>03</div><div class="event-info"><strong>Mock Interview Day</strong><span>10:00 AM • Career Center</span></div></div>
+    <div class="event"><div class="event-date" style="background:#e2f8ef;color:#168d65"><small>NOV</small>05</div><div class="event-info"><strong>Campus Recruitment Drive</strong><span>2:00 PM • Main Auditorium</span></div></div>
+    <div class="event"><div class="event-date" style="background:#fff3db;color:#a96c00"><small>NOV</small>08</div><div class="event-info"><strong>Resume Workshop</strong><span>11:00 AM • Seminar Hall</span></div></div>`;
+
+  document.getElementById("featuredJobs").innerHTML = data.jobs.slice(0,3).map(job => `
+    <div class="job-card"><div class="card-body">
+      <div class="job-company"><div class="company-logo" style="background:${job.color || "#efedff"}">${escapeHTML(job.logo || "🏢")}</div><div><h3>${escapeHTML(job.company)}</h3><span>${escapeHTML(job.location)}</span></div></div>
+      <h3>${escapeHTML(job.role)}</h3><p>${escapeHTML(job.description || "Explore this career opportunity and apply.")}</p>
+      <div class="card-meta"><span>💰 ${escapeHTML(job.salary)}</span><span>◷ ${escapeHTML(job.type)}</span></div>
+      <div class="card-bottom"><span class="tag">${escapeHTML(job.type)}</span><button class="btn btn-primary" onclick="applyJob(${job.id})">Apply now</button></div>
+    </div></div>`).join("");
+}
+
+// ---------------- TRAINING ----------------
+function renderTraining() {
+  const term = (document.getElementById("trainingFilter")?.value || "").toLowerCase();
+  const category = document.getElementById("trainingCategory")?.value || "";
+  const list = data.training.filter(t =>
+    (t.title + " " + t.trainer).toLowerCase().includes(term) &&
+    (!category || t.category === category)
+  );
+  document.getElementById("trainingGrid").innerHTML = list.length ? list.map(t => `
+    <div class="program-card">
+      <img class="card-image" src="${escapeHTML(t.image || "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=80")}" alt="${escapeHTML(t.title)}" onerror="this.style.display='none'">
+      <div class="card-body"><span class="tag">${escapeHTML(t.category)}</span><h3>${escapeHTML(t.title)}</h3>
+      <p>${escapeHTML(t.description)}</p><div class="card-meta"><span>◷ ${escapeHTML(t.duration)}</span><span>👤 ${escapeHTML(t.trainer)}</span></div>
+      <div class="progress-label"><strong>Progress</strong><span>${t.progress}%</span></div><div class="progress"><div style="width:${t.progress}%"></div></div>
+      <div class="card-bottom" style="margin-top:16px"><span class="tag green">Available</span><button class="btn btn-light" onclick="enrollTraining(${t.id})">Enroll / Continue</button></div></div>
+    </div>`).join("") : '<div class="empty">No training programs found.</div>';
+}
+function enrollTraining(id) {
+  const t = data.training.find(x => x.id === id);
+  if (!t) return;
+  alert("You are enrolled in " + t.title + "!");
+}
+
+// ---------------- JOBS ----------------
+function renderJobs() {
+  const term = (document.getElementById("jobFilter")?.value || "").toLowerCase();
+  const type = document.getElementById("jobType")?.value || "";
+  const list = data.jobs.filter(j =>
+    (j.role + " " + j.company + " " + j.location).toLowerCase().includes(term) &&
+    (!type || j.type === type)
+  );
+  document.getElementById("jobsGrid").innerHTML = list.length ? list.map(job => `
+    <div class="job-card"><div class="card-body">
+      <div class="job-company"><div class="company-logo" style="background:${job.color || "#efedff"}">${escapeHTML(job.logo || "🏢")}</div><div><h3>${escapeHTML(job.company)}</h3><span>${escapeHTML(job.location)}</span></div></div>
+      <h3>${escapeHTML(job.role)}</h3><p>${escapeHTML(job.description || "Explore this career opportunity.")}</p>
+      <div class="card-meta"><span>💰 ${escapeHTML(job.salary)}</span><span>◷ ${escapeHTML(job.type)}</span></div>
+      <p><strong>Eligibility:</strong> ${escapeHTML(job.eligibility)}</p>
+      <p><strong>Deadline:</strong> ${escapeHTML(job.deadline || "Check with coordinator")}</p>
+      <div class="card-bottom"><span class="tag">${escapeHTML(job.type)}</span>${currentUserRole === "student" ? `<button class="btn btn-primary" onclick="applyJob(${job.id})">Apply now →</button>` : ""}</div>
+    </div></div>`).join("") : '<div class="empty">No job opportunities match your search.</div>';
+}
+async function applyJob(id) {
+  const job = data.jobs.find(j => j.id === id);
+  if (!job) return;
+  const existing = data.applications.find(a => a.company === job.company && a.role === job.role && a.student === demoAccounts.student.name);
+  if (existing) { alert("You have already applied for this role."); return; }
+  if (currentUserRole !== "student") { alert("Only student accounts can apply for jobs."); return; }
+
+  const newApp = {
+    student: demoAccounts.student.name,
+    company: job.company,
+    role: job.role,
+    date: new Date().toISOString().slice(0,10),
+    status: "Under Review"
+  };
+
+  if (backendOnline) {
+    try {
+      const res = await fetch(`${API_BASE}/applications`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newApp)
+      });
+      const saved = await res.json();
+      data.applications.push(saved);
+    } catch (e) {
+      data.applications.push({ id: nextId++, ...newApp });
+    }
+  } else {
+    data.applications.push({ id: nextId++, ...newApp });
+  }
+
+  renderApplications(); updateStats();
+  alert("Application submitted for " + job.role + " at " + job.company + "!");
+}
+
+// ---------------- STUDENTS ----------------
+function renderStudents() {
+  const term = (document.getElementById("studentFilter")?.value || "").toLowerCase();
+  const list = data.students.filter(s => (s.name + " " + s.department + " " + s.email).toLowerCase().includes(term));
+  document.getElementById("studentsTable").innerHTML = list.length ? list.map(s => `
+    <tr><td><div class="person"><div class="person-avatar">${escapeHTML(initials(s.name))}</div><div><strong>${escapeHTML(s.name)}</strong><small>${escapeHTML(s.email)}</small></div></div></td>
+    <td>${escapeHTML(s.department)}</td><td>${escapeHTML(s.year)}</td><td>${escapeHTML(s.cgpa)}</td><td>${statusTag(s.status)}</td></tr>`).join("") : emptyRow(5,"No students found.");
+}
+
+// ---------------- ATTENDANCE ----------------
+function renderAttendance() {
+  const records = currentUserRole === "student"
+    ? data.attendance.filter(a => a.student === demoAccounts.student.name)
+    : data.attendance;
+  const canEdit = currentUserRole === "trainer";
+  const table = document.querySelector("#page-attendance table");
+  table.querySelector("thead").innerHTML = `<tr><th>Student</th><th>Training</th><th>Date</th><th>Status</th>${canEdit ? "<th>Action</th>" : ""}</tr>`;
+  document.getElementById("attendanceTable").innerHTML = records.length ? records.map(a => `
+    <tr><td>${escapeHTML(a.student)}</td><td>${escapeHTML(a.training)}</td><td>${escapeHTML(a.date)}</td><td>${statusTag(a.status)}</td>
+    ${canEdit ? `<td><button class="table-action btn-light" onclick="toggleAttendance(${a.id})">Change status</button></td>` : ""}</tr>`).join("") : emptyRow(canEdit ? 5 : 4, currentUserRole === "student" ? "Your attendance records will appear here when recorded by your trainer." : "No attendance records found.");
+  document.getElementById("attendanceCount").textContent = records.length;
+  document.getElementById("attendanceRate").textContent = Math.round(records.filter(a => a.status === "Present").length / Math.max(1,records.length) * 100) + "%";
+}
+
+async function toggleAttendance(id) {
+  if (currentUserRole !== "trainer") { alert("Only trainers can update attendance."); return; }
+  const item = data.attendance.find(a => a.id === id);
+  if (!item) return;
+  const nextStatus = item.status === "Present" ? "Absent" : "Present";
+  if (backendOnline) {
+    await fetch(`${API_BASE}/attendance/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: nextStatus })
+    }).catch(() => {});
+  }
+  item.status = nextStatus;
+  renderAttendance(); updateStats();
+}
+async function markAttendance() {
+  if (currentUserRole !== "trainer") { alert("Only trainers can mark attendance."); return; }
+  const student = prompt("Enter student name:");
+  if (!student?.trim()) return;
+  const training = prompt("Enter training program:");
+  if (!training?.trim()) return;
+  const record = { student: student.trim(), training: training.trim(), date: new Date().toISOString().slice(0,10), status: "Present" };
+  if (backendOnline) {
+    const res = await fetch(`${API_BASE}/attendance`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(record)
+    });
+    const saved = await res.json();
+    data.attendance.push(saved);
+  } else {
+    data.attendance.push({ id: nextId++, ...record });
+  }
+  renderAttendance(); updateStats();
+}
+
+// ---------------- ASSESSMENTS ----------------
+function renderAssessments() {
+  const records = currentUserRole === "student"
+    ? data.assessments.filter(a => a.student === demoAccounts.student.name)
+    : data.assessments;
+  const canEdit = currentUserRole === "trainer";
+  const table = document.querySelector("#page-assessments table");
+  table.querySelector("thead").innerHTML = `<tr><th>Student</th><th>Assessment</th><th>Score</th><th>Grade</th>${canEdit ? "<th>Action</th>" : ""}</tr>`;
+  document.getElementById("assessmentTable").innerHTML = records.length ? records.map(a => {
+    const grade = a.score >= 90 ? "A+" : a.score >= 80 ? "A" : a.score >= 70 ? "B" : a.score >= 50 ? "C" : "Needs Improvement";
+    return `<tr><td>${escapeHTML(a.student)}</td><td>${escapeHTML(a.name)}</td><td><strong>${a.score}%</strong></td><td>${statusTag(grade)}</td>
+    ${canEdit ? `<td><button class="table-action btn-light" onclick="changeScore(${a.id})">Edit score</button></td>` : ""}</tr>`;
+  }).join("") : emptyRow(canEdit ? 5 : 4, currentUserRole === "student" ? "Your assessment results will appear here when your trainer records them." : "No assessment results found.");
+}
+
+async function changeScore(id) {
+  if (currentUserRole !== "trainer") { alert("Only trainers can edit assessment scores."); return; }
+  const item = data.assessments.find(a => a.id === id);
+  if (!item) return;
+  const value = prompt("Enter new score (0–100):",item.score);
+  if (value === null) return;
+  const score = Number(value);
+  if (!Number.isInteger(score) || score < 0 || score > 100) { alert("Enter a whole number from 0 to 100."); return; }
+  if (backendOnline) {
+    await fetch(`${API_BASE}/assessments/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ score })
+    }).catch(() => {});
+  }
+  item.score = score; renderAssessments();
+}
+
+// ---------------- APPLICATIONS / INTERVIEWS ----------------
+function renderApplications() {
+  const records = currentUserRole === "student"
+    ? data.applications.filter(a => a.student === demoAccounts.student.name)
+    : data.applications;
+  const canUpdate = currentUserRole === "coordinator";
+  const table = document.querySelector("#page-applications table");
+  table.querySelector("thead").innerHTML = `<tr>${canUpdate ? "<th>Student</th>" : ""}<th>Company</th><th>Position</th><th>Applied On</th><th>Status</th>${canUpdate ? "<th>Action</th>" : ""}</tr>`;
+  document.getElementById("applicationsTable").innerHTML = records.length ? records.map(a => `
+    <tr>${canUpdate ? `<td>${escapeHTML(a.student || "Student")}</td>` : ""}<td>${escapeHTML(a.company)}</td><td>${escapeHTML(a.role)}</td><td>${escapeHTML(a.date)}</td><td>${statusTag(a.status)}</td>
+    ${canUpdate ? `<td><button class="table-action btn-light" onclick="changeApplicationStatus(${a.id})">Update</button></td>` : ""}</tr>`).join("") : emptyRow(canUpdate ? 6 : 4, "No applications found. Explore job opportunities to apply.");
+}
+
+async function changeApplicationStatus(id) {
+  if (currentUserRole !== "coordinator") { alert("Only the placement coordinator can update application statuses."); return; }
+  const a = data.applications.find(x => x.id === id);
+  if (!a) return;
+  const statuses = ["Under Review","Shortlisted","Interview Scheduled","Selected","Rejected"];
+  const choice = prompt("Enter status: " + statuses.join(", "),a.status);
+  if (!choice) return;
+  const match = statuses.find(s => s.toLowerCase() === choice.trim().toLowerCase());
+  if (!match) { alert("Choose one of the listed statuses."); return; }
+  if (backendOnline) {
+    await fetch(`${API_BASE}/applications/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: match })
+    }).catch(() => {});
+  }
+  a.status = match; renderApplications(); updateStats();
+}
+
+function renderInterviews() {
+  const records = currentUserRole === "student"
+    ? data.interviews.filter(i => i.student === demoAccounts.student.name)
+    : data.interviews;
+  document.getElementById("interviewsTable").innerHTML = records.length ? records.map(i => `
+    <tr><td>${escapeHTML(i.student)}</td><td>${escapeHTML(i.company)}</td><td>${escapeHTML(i.role)}</td><td>${escapeHTML(i.date.replace("T"," "))}</td><td>${statusTag(i.status)}</td></tr>`).join("") : emptyRow(5, currentUserRole === "student" ? "No interviews scheduled for you yet." : "No interviews scheduled.");
+}
+
+// ---------------- COMPANIES & DRIVES ----------------
+function renderCompanies() {
+  document.getElementById("companyGrid").innerHTML = data.companies.map(c => `
+    <div class="company-card"><div class="company-logo" style="background:${c.color || "#efedff"}">${escapeHTML(c.logo || "🏢")}</div>
+    <h3>${escapeHTML(c.name)}</h3><p>${escapeHTML(c.industry)}</p><span class="tag">${c.roles} listed roles</span>
+    <div style="margin-top:16px"><button class="btn btn-light" onclick="showPage('jobs')">View opportunities →</button></div></div>`).join("");
+  document.getElementById("drivesTable").innerHTML = data.jobs.map(j => `
+    <tr><td>${escapeHTML(j.company)}</td><td>${escapeHTML(j.role)}</td><td>${escapeHTML(j.eligibility)}</td><td>${escapeHTML(j.deadline || "To be announced")}</td><td>${statusTag("Open")}</td></tr>`).join("");
+}
+
+// ---------------- ADD RECORD MODAL ----------------
+const modalFields = {
+  training: {
+    title:"Add Training Program",
+    fields:[
+      ["title","Program name","text"],["category","Category (Technical / Soft Skills / Career Prep)","text"],
+      ["duration","Duration","text"],["trainer","Trainer name","text"],["description","Short description","text"]
+    ]
+  },
+  job: {
+    title:"Add Job Opportunity",
+    fields:[
+      ["company","Company name","text"],["role","Job title","text"],["type","Type (Full-time / Internship)","text"],
+      ["salary","Salary / stipend","text"],["location","Location","text"],["eligibility","Eligibility criteria","text"],["deadline","Application deadline (YYYY-MM-DD)","text"]
+    ]
+  },
+  student: {
+    title:"Add Student",
+    fields:[
+      ["name","Student name","text"],["email","Email","email"],["department","Department","text"],
+      ["year","Year of study","text"],["cgpa","CGPA","number"]
+    ]
+  },
+  company: {
+    title:"Add Company",
+    fields:[["name","Company name","text"],["industry","Industry","text"],["roles","Number of roles","number"]]
+  },
+  assessment: {
+    title:"Add Assessment",
+    fields:[["student","Student name","text"],["name","Assessment name","text"],["score","Score (0–100)","number"]]
+  },
+  interview: {
+    title:"Schedule Interview",
+    fields:[["student","Student name","text"],["company","Company name","text"],["role","Position","text"],["date","Date and time (YYYY-MM-DDTHH:MM)","text"]]
+  }
+};
+function openModal(type) {
+  const permissions = {
+    student: [],
+    coordinator: ["job", "student", "company", "interview"],
+    trainer: ["training", "assessment"]
+  };
+  if (!currentUserRole || !permissions[currentUserRole]?.includes(type)) {
+    alert("This action is not available for your role.");
+    return;
+  }
+  activeModalType = type;
+  const config = modalFields[type];
+  document.getElementById("modalTitle").textContent = config.title;
+  const form = document.getElementById("modalForm");
+  form.innerHTML = config.fields.map(([name,label,inputType]) => `
+    <label>${escapeHTML(label)}
+      <input class="field" name="${escapeHTML(name)}" type="${inputType}" ${inputType === "number" ? 'step="any"' : ""} required>
+    </label>`).join("") +
+    `<div class="form-actions"><button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary" type="submit">Save Record</button></div>`;
+  document.getElementById("modalBackdrop").classList.add("show");
+  form.querySelector("input")?.focus();
+}
+function closeModal() { document.getElementById("modalBackdrop").classList.remove("show"); }
+document.getElementById("modalBackdrop").addEventListener("click", e => {
+  if (e.target.id === "modalBackdrop") closeModal();
+});
+
+async function persistRecord(table, payload) {
+  if (!backendOnline) return { id: nextId++, ...payload };
+  try {
+    const res = await fetch(`${API_BASE}/${table}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  } catch (e) {
+    return { id: nextId++, ...payload };
+  }
+}
+
+document.getElementById("modalForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const values = Object.fromEntries(new FormData(e.target).entries());
+  const type = activeModalType;
+  if (type === "training") {
+    const record = await persistRecord("training", { ...values, progress: 0, image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=80" });
+    data.training.push(record);
+    renderTraining(); renderDashboard();
+  } else if (type === "job") {
+    const record = await persistRecord("jobs", { ...values, logo: "💼", color: "#efedff", description: "Newly added opportunity." });
+    data.jobs.push(record);
+    renderJobs(); renderDashboard();
+  } else if (type === "student") {
+    const cgpa = Number(values.cgpa);
+    if (!Number.isFinite(cgpa) || cgpa < 0 || cgpa > 10) { alert("CGPA must be between 0 and 10."); return; }
+    const record = await persistRecord("students", { ...values, cgpa: Number(cgpa.toFixed(1)), status: "Eligible" });
+    data.students.push(record);
+    renderStudents();
+  } else if (type === "company") {
+    const record = await persistRecord("companies", { ...values, roles: Number(values.roles) || 0, logo: "🏢", color: "#efedff" });
+    data.companies.push(record);
+    renderCompanies();
+  } else if (type === "assessment") {
+    const score = Number(values.score);
+    if (!Number.isInteger(score) || score < 0 || score > 100) { alert("Score must be a whole number from 0 to 100."); return; }
+    const record = await persistRecord("assessments", { ...values, score });
+    data.assessments.push(record);
+    renderAssessments();
+  } else if (type === "interview") {
+    const record = await persistRecord("interviews", { ...values, status: "Scheduled" });
+    data.interviews.push(record);
+    renderInterviews();
+  }
+  closeModal(); updateStats();
+});
+
+// ---------------- CHATBOT ----------------
+function toggleChat() {
+  const box = document.getElementById("chatBox");
+  const open = box.style.display === "none";
+  box.style.display = open ? "block" : "none";
+  if (open) document.getElementById("chatInput").focus();
+}
+function quickChat(message) {
+  document.getElementById("chatInput").value = message;
+  sendChatMessage(message);
+}
+document.getElementById("chatForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const input = document.getElementById("chatInput");
+  sendChatMessage(input.value);
+});
+function sendChatMessage(message) {
+  message = message.trim();
+  if (!message) return;
+  const messages = document.getElementById("chatMessages");
+  const user = document.createElement("div");
+  user.className = "user-message";
+  user.textContent = message;
+  messages.appendChild(user);
+  document.getElementById("chatInput").value = "";
+
+  const q = message.toLowerCase();
+  let reply = "I can help with jobs, training, attendance, interviews, and applications. Try asking about one of these topics.";
+  if (q.includes("job") || q.includes("placement") || q.includes("career")) {
+    reply = "We currently list " + data.jobs.length + " opportunities. Open Job Opportunities to explore roles and apply.";
+  } else if (q.includes("training") || q.includes("course") || q.includes("schedule")) {
+    reply = "There are " + data.training.length + " training programs. Visit Training Programs to check course details and progress.";
+  } else if (q.includes("application") || q.includes("status") || q.includes("shortlist")) {
+    reply = "Your portal has " + data.applications.length + " application records. Open My Applications to review their status.";
+  } else if (q.includes("attendance")) {
+    reply = "Current attendance rate is " + document.getElementById("attendanceRate").textContent + ". Open Attendance to review records.";
+  } else if (q.includes("interview")) {
+    reply = "There are " + data.interviews.length + " scheduled interviews. Open Interview Schedule to see the details.";
+  } else if (q.includes("hello") || q.includes("hi")) {
+    reply = "Hello! 👋 Welcome to CampusConnect. Would you like to explore jobs, training, or application status?";
+  } else if (q.includes("thank")) {
+    reply = "You're welcome! 🌟 Keep learning and good luck with your placement journey.";
+  }
+
+  const bot = document.createElement("div");
+  bot.className = "bot-message";
+  bot.textContent = reply;
+  messages.appendChild(bot);
+  messages.scrollTop = messages.scrollHeight;
+}
+function showNotifications() {
+  alert("CampusConnect notifications:\n\n• Resume workshop on November 8\n• Check your application statuses\n• Explore upcoming placement drives");
+}
+
+// ---------------- CSV EXPORT ----------------
+function exportCSV(type) {
+  const columns = {
+    students:["id","name","email","department","year","cgpa","status"],
+    attendance:["id","student","training","date","status"],
+    assessments:["id","student","name","score"],
+    applications:["id","student","company","role","date","status"]
+  };
+  const rows = data[type];
+  if (!columns[type] || !rows) return;
+  const keys = columns[type];
+  const csv = [keys.join(","),...rows.map(row => keys.map(key =>
+    '"' + String(row[key] ?? "").replace(/"/g,'""') + '"'
+  ).join(","))].join("\r\n");
+  const blob = new Blob(["\uFEFF" + csv],{type:"text/csv;charset=utf-8;"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "campusconnect-" + type + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+
+// Global search routes to relevant pages
+document.getElementById("globalSearch").addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const q = e.target.value.toLowerCase().trim();
+  if (!q) return;
+  if (q.includes("student")) { showPage("students"); document.getElementById("studentFilter").value = q.replace("student","").trim(); renderStudents(); }
+  else if (q.includes("training") || q.includes("course")) { showPage("training"); document.getElementById("trainingFilter").value = q; renderTraining(); }
+  else if (q.includes("application")) showPage("applications");
+  else if (q.includes("interview")) showPage("interviews");
+  else if (q.includes("company") || q.includes("drive")) showPage("companies");
+  else { showPage("jobs"); document.getElementById("jobFilter").value = q; renderJobs(); }
+});
+
+// ---------------- BACKEND SYNC & LIVE DATABASE INSPECTOR ----------------
+async function syncWithBackend() {
+  const badge = document.getElementById("dbStatusBadge");
+  try {
+    const res = await fetch(`${API_BASE}/portal-data`);
+    if (!res.ok) return;
+    const dbData = await res.json();
+    Object.assign(data, dbData);
+    backendOnline = true;
+    badge.textContent = "● SQLite DB Connected";
+    badge.className = "db-badge online";
+    initializePortal();
+  } catch (err) {
+    backendOnline = false;
+    badge.textContent = "● Standalone Mode";
+    badge.className = "db-badge offline";
+  }
+}
+
+async function loadDatabaseInspector() {
+  showPage("database");
+  const container = document.getElementById("dbTablesContainer");
+  container.innerHTML = "<p>Fetching live database tables...</p>";
+
+  try {
+    const res = await fetch(`${API_BASE}/database-inspector`);
+    const dbInfo = await res.json();
+    document.getElementById("dbMetaInfo").textContent =
+      `Engine: ${dbInfo.engine} • File: ${dbInfo.file} • Last Synced: ${new Date(dbInfo.timestamp).toLocaleTimeString()}`;
+
+    container.innerHTML = Object.entries(dbInfo.tables).map(([tableName, rows]) => {
+      const cols = rows.length ? Object.keys(rows[0]) : ["No records"];
+      return `
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Table: <code>${escapeHTML(tableName)}</code></h3>
+              <p>${rows.length} persisted row(s)</p>
+            </div>
+            <span class="tag green">SQLite Active</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr>${cols.map(c => `<th>${escapeHTML(c)}</th>`).join("")}</tr></thead>
+              <tbody>
+                ${rows.length ? rows.map(r => `<tr>${cols.map(c => `<td>${escapeHTML(r[c])}</td>`).join("")}</tr>`).join("") : emptyRow(cols.length, "Empty table")}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }).join("");
+  } catch (err) {
+    container.innerHTML = `
+      <div class="panel">
+        <p style="color:#c63d52; margin-top:0;"><strong>Backend server not reachable at <code>${escapeHTML(API_BASE)}</code>.</strong></p>
+        <p style="font-size:13px; color:var(--muted);">Run <code>npm install && npm start</code> inside the <code>backend/</code> folder to activate the live SQLite database.</p>
+      </div>`;
+  }
+}
+
+// ---------------- INITIALIZE ----------------
+function initializePortal() {
+  renderDashboard();
+  renderTraining();
+  renderJobs();
+  renderStudents();
+  renderAttendance();
+  renderAssessments();
+  renderApplications();
+  renderInterviews();
+  renderCompanies();
+  updateStats();
+}
+initializePortal();
+syncWithBackend();
+</script>
+</body>
+</html>
